@@ -17,7 +17,7 @@
 
     web = {
       enable = true;
-      browser = "brave";
+      browser = "firefox";
     };
 
     development = {

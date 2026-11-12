@@ -75,6 +75,11 @@ in {
 
         set -gx NNN_SEL "$HOME/.config/nnn/.selection"
         set -gx NNN_FCOLORS "D4DEB778E79F9F67D2E5E5D2"
+
+        if test -f ~/.config/fish/secrets.fish
+            source ~/.config/fish/secrets.fish
+        end
+
       '';
 
       functions = {
@@ -131,15 +136,13 @@ in {
       fileWidget = {
         command = "fd --type f --hidden --exclude .git";
         options = [
-          "--preview"
-          "if [ -d {} ]; then eza --tree --color=always {} | head -200; else bat -n --color=always --line-range :500 {}; fi"
+          "--preview 'bat -n --color=always --line-range :500 {}'"
         ];
       };
 
       changeDirWidget = {
         options = [
-          "--preview"
-          "eza --tree --color=always {} | head -200"
+          "--preview 'eza --tree --color=always {} | head -200'"
         ];
       };
     };

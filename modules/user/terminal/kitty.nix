@@ -14,6 +14,13 @@ in {
     programs.kitty = {
       enable = true;
 
+      quickAccessTerminalConfig = {
+        edge = "center-sized";
+        lines = 25;
+        columns = 150;
+        background_opacity = 0.90;
+      };
+
       settings = {
         term = "xterm-kitty";
 
@@ -40,7 +47,7 @@ in {
 
         hide_window_decorations = "titlebar_only";
 
-        enabled_layouts = "tall:bias=50;full_size=1;mirrored=false";
+        enabled_layouts = "tall:bias=65;full_size=1;mirrored=false";
 
         cursor_trail = 3;
         cursor_trail_decay = "0.1 0.4";
@@ -65,13 +72,16 @@ in {
         "ctrl+a>l" = "goto_session ~/.config/kitty/sessions/cours.kitty-session";
         "ctrl+a>t" = "goto_session ~/.config/kitty/sessions/typst.kitty-session";
 
+        ## Documentation (floating window)
+        "kitty_mod+a>d" = "launch --type=background kitten quick-access-terminal";
+
         # Général
         "ctrl+equal" = "change_font_size all +2.0";
         "ctrl+minus" = "change_font_size all -2.0";
 
         "ctrl+c" = "copy_or_interrupt";
         "ctrl+alt+c" = "copy_to_clipboard";
-        "ctrl+shift+v" = "paste_from_clipboard";
+        #"ctrl+shift+v" = "paste_from_clipboard";
         "ctrl+v" = "paste_from_clipboard";
 
         "ctrl+enter" = "launch --cwd=current";
@@ -80,6 +90,21 @@ in {
         "ctrl+left" = "previous_window";
 
         "ctrl+shift+k" = "kitten choose-files .";
+
+        # Fenetres
+        "kitty_mod+q" = "close_window";
+
+        # Navigation seamless nvim <-> kitty (knubie/vim-kitty-navigator)
+        "ctrl+j" = " kitten pass_keys.py bottom ctrl+j";
+        "ctrl+k" = " kitten pass_keys.py top    ctrl+k";
+        "ctrl+h" = " kitten pass_keys.py left   ctrl+h";
+        "ctrl+l" = " kitten pass_keys.py right  ctrl+l";
+
+        # Redimensionne les fenêtres
+        "ctrl+alt+h" = " resize_window narrower";
+        "ctrl+alt+l" = " resize_window wider";
+        "ctrl+alt+k" = " resize_window taller";
+        "ctrl+alt+j" = " resize_window shorter 3";
       };
 
       extraConfig = ''

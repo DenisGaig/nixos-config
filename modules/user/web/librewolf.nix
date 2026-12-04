@@ -13,6 +13,8 @@ in {
     programs.librewolf = {
       enable = true;
 
+      languagePacks = ["fr"];
+
       settings = {
         # Fingerprinting protection
         "privacy.resistFingerprinting" = false;

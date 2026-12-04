@@ -18,7 +18,7 @@ in {
     wantedBy = ["timers.target"];
 
     timerConfig = {
-      OnCalendar = "*-*-* 03:30:00";
+      OnCalendar = "*-*-* 01:30:00";
       Persistent = true;
     };
   };

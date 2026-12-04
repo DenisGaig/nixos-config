@@ -17,7 +17,7 @@
 
     web = {
       enable = true;
-      browser = "firefox";
+      browser = "librewolf";
     };
 
     development = {

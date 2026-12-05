@@ -32,6 +32,7 @@
       specialArgs = {inherit inputs self;};
       modules = [
         microvm.nixosModules.host
+        agenix.nixosModules.default
         ./modules/system
         ./hosts/homelab
         home-manager.nixosModules.home-manager

@@ -4,6 +4,9 @@ in {
   systemd.services.forgejo-backup-laptop = {
     description = "Copie des sauvegardes Forgejo vers le laptop";
 
+    after = ["network-online.target"];
+    wants = ["network-online.target"];
+
     serviceConfig = {
       Type = "oneshot";
       User = "forgejo-backup";

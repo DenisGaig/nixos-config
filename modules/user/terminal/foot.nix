@@ -23,6 +23,7 @@ in {
           term = "xterm-256color";
           font = "JetBrainsMono Nerd Font:size=11";
           dpi-aware = "yes";
+          pad = "12x10 center";
         };
 
         colors-dark = {

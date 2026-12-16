@@ -25,14 +25,22 @@ in {
 
     gtk = {
       enable = true;
+
+      #theme = {
+      #  name = "Adwaita";
+      #  package = pkgs.gnome-themes-extra;
+      #};
+
       theme = {
-        name = "Adwaita";
-        package = pkgs.gnome-themes-extra;
+        name = "Dracula";
+        package = pkgs.dracula-theme;
       };
+
       iconTheme = {
         name = "Dracula";
         package = pkgs.dracula-icon-theme;
       };
+
       cursorTheme = {
         name = "Capitaine Cursors";
         package = pkgs.capitaine-cursors;

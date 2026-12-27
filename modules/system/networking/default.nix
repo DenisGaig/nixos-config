@@ -1,8 +1,6 @@
 {...}: {
   # Configuration du réseau
   networking = {
-    hostName = "denislab";
-
     networkmanager.enable = true;
 
     useDHCP = false;

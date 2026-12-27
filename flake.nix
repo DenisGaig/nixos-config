@@ -64,6 +64,7 @@
 
       modules = [
         disko.nixosModules.disko
+        ./modules/system
         ./hosts/orinix
       ];
     };

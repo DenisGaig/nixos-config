@@ -16,6 +16,11 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    disko = {
+      url = "github:nix-community/disko/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {
@@ -24,6 +29,7 @@
     microvm,
     home-manager,
     agenix,
+    disko,
     ...
   }: {
     # Configuration principale de l'hôte
@@ -45,6 +51,20 @@
             extraSpecialArgs = {inherit inputs;};
           };
         }
+      ];
+    };
+
+    # Configuration du nixos sur mon SSD externe dans son orico
+    nixosConfigurations.orinix = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+
+      specialArgs = {
+        inherit inputs self;
+      };
+
+      modules = [
+        disko.nixosModules.disko
+        ./hosts/orinix
       ];
     };
 

@@ -17,9 +17,13 @@ in {
       xwayland.enable = true;
     };
 
+    # Restreint les logs de boot à 3 (info) = évite l'affichage dans tuigreet
+    systemd.services.libvirt-guests.serviceConfig.StandardOutput = "journal";
+
     # Lancement auto de Hyprland au démarrage avec TUIgreet
     services.greetd = {
       enable = true;
+      useTextGreeter = true;
       settings = {
         default_session = {
           command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd ${config.programs.hyprland.package}/bin/start-hyprland";

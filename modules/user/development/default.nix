@@ -16,7 +16,8 @@ in {
       gcc
       gnumake
       pkg-config
-      rustup
+      rustc
+      cargo
     ];
 
     programs.lazygit = {

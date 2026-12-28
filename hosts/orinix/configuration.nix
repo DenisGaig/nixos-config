@@ -1,7 +1,9 @@
 {pkgs, ...}: {
-  systemSettings.neovim.enable = true;
-
-  environment.systemPackages = [ pkgs.git ];
+  systemSettings = {
+    neovim.enable = true;
+    mango.enable = true;
+  };
+  environment.systemPackages = [pkgs.git];
 
   users.users.denis = {
     isNormalUser = true;

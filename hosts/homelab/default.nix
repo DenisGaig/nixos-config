@@ -4,6 +4,7 @@
     ./configuration.nix
     ./freshrss.nix
     ./boot.nix
+    ./networking.nix
   ];
   config = {
     home-manager.users.denis = {

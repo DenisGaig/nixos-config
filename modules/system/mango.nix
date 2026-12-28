@@ -13,6 +13,8 @@ in {
     lib.mkEnableOption "le compositeur Mango avec tuigreet";
 
   config = lib.mkIf cfg.enable {
+    environment.systemPackages = with pkgs; [foot rofi];
+
     assertions = [
       {
         assertion = !config.systemSettings.hyprland.enable;

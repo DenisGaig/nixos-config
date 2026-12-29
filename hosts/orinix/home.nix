@@ -12,7 +12,8 @@
 
     web = {
       enable = true;
-      browsers = ["qutebrowser"];
+      #browsers = ["qutebrowser"];
+      browsers = [];
       defaultBrowser = "brave";
     };
 

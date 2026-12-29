@@ -4,6 +4,9 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    # Ajouté pour forgejo
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/0e251e2";
+
     microvm.url = "github:microvm-nix/microvm.nix";
     microvm.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -31,6 +34,7 @@
   outputs = inputs @ {
     self,
     nixpkgs,
+    nixpkgs-stable,
     microvm,
     home-manager,
     agenix,
@@ -71,11 +75,20 @@
         disko.nixosModules.disko
         ./modules/system
         ./hosts/orinix
+        home-manager.nixosModules.home-manager
+        {
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            backupFileExtension = "backup";
+            extraSpecialArgs = {inherit inputs;};
+          };
+        }
       ];
     };
 
     # Configuration pour la VM de Forgejo
-    nixosConfigurations.forgejo = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.forgejo = nixpkgs-stable.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = {inherit inputs;};
       modules = [

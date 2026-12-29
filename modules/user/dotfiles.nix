@@ -12,6 +12,10 @@ in {
     lib.mkEnableOption "les liens vers ~/.dotfiles";
 
   config = lib.mkIf cfg.enable {
-    xdg.configFile."mango".source = link "mango";
+    xdg.configFile = {
+      "mango".source = link "mango";
+      "nvim".source = link "nvim";
+      "rofi".source = link "rofi";
+    };
   };
 }

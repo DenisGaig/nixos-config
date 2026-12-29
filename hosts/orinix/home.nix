@@ -19,6 +19,11 @@
       defaultBrowser = "brave";
     };
 
+    desktop = {
+      enable = true;
+      packages = ["grim" "slurp" "rofi" "rofimoji" "waybar" "wlogout" "wlsunset"];
+    };
+
     development = {
       enable = true;
     };

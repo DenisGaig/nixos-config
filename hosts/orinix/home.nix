@@ -1,5 +1,7 @@
 {...}: {
   userSettings = {
+    dotfiles.enable = true;
+
     terminal = {
       default = "kitty";
       foot.enable = true;

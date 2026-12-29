@@ -21,7 +21,8 @@
 
     desktop = {
       enable = true;
-      packages = ["grim" "slurp" "rofi" "rofimoji" "waybar" "wlogout" "wlsunset"];
+      dunst.enable = true;
+      packages = ["awww" "grim" "slurp" "rofi" "rofimoji" "waybar" "wlogout" "wlsunset"];
     };
 
     development = {

@@ -1,4 +1,8 @@
-{pkgs, ...}: let
+{
+  pkgs,
+  config,
+  ...
+}: let
   hostname = "forgejo.tail3e17a7.ts.net";
 
   certDir = "/etc/tailscale-certs";
@@ -9,7 +13,8 @@
     name = "renew-forgejo-tls";
 
     runtimeInputs = with pkgs; [
-      tailscale
+      config.services.tailscale.package
+      #tailscale
       coreutils
       systemd
     ];

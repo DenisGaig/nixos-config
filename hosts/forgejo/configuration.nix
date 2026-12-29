@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
@@ -21,6 +25,9 @@
 
   networking.firewall.trustedInterfaces = ["tailscale0"];
   networking.firewall.checkReversePath = "loose";
+
+  services.tailscale.package =
+    inputs.nixpkgs.legacyPackages.x86_64-linux.tailscale;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.denis = {

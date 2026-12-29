@@ -8,4 +8,9 @@
       macAddress = "50:9a:4c:19:8d:5e";
     };
   };
+
+  # Impose la MAC dès la création de br0
+  systemd.services.br0-netdev.postStart = ''
+    ip link set dev br0 address 50:9a:4c:19:8d:5e
+  '';
 }

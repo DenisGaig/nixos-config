@@ -22,7 +22,7 @@
     desktop = {
       enable = true;
       dunst.enable = true;
-      packages = ["awww" "grim" "slurp" "rofi" "rofimoji" "waybar" "wlogout" "wlsunset"];
+      packages = ["awww" "grim" "libnotify" "slurp" "rofi" "rofimoji" "waybar" "wlogout" "wlsunset"];
     };
 
     development = {

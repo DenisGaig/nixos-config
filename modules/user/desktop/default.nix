@@ -9,6 +9,7 @@
     "awww"
     "grimblast"
     "grim"
+    "libnotify"
     "slurp"
     "hyprpaper"
     "hyprpicker"

@@ -5,24 +5,44 @@
   ...
 }: let
   cfg = config.userSettings.desktop;
+  noms = [
+    "grimblast"
+    "grim"
+    "slurp"
+    "hyprpaper"
+    "hyprpicker"
+    "rofi"
+    "rofimoji"
+    "thunar"
+    "waybar"
+    "wlogout"
+    "wlsunset"
+  ];
 in {
   options.userSettings.desktop = {
     enable = lib.mkEnableOption "Install desktop packages";
+    packages = lib.mkOption {
+      type = lib.types.listOf (lib.types.enum noms);
+      # par défaut : ta liste actuelle, donc rien ne change ailleurs pour denislab
+      default = [
+        "grimblast"
+        "hyprpaper"
+        "hyprpicker"
+        "rofi"
+        "rofimoji"
+        "thunar"
+        "waybar"
+        "wlogout"
+        "wlsunset"
+      ];
+      description = "Outils de bureau à installer";
+    };
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = with pkgs; [
-      grimblast
-      hyprpaper
-      hyprpicker
-      rofi
-      rofimoji
-      thunar
-      waybar
-      wlogout
-      wlsunset
-    ];
+    home.packages = map (n: pkgs.${n}) cfg.packages;
 
+    # gtk et les deux services de notification : inchangés
     gtk = {
       enable = true;
 

@@ -4,7 +4,12 @@
     ./boot.nix
     ./disko.nix
   ];
-
+  home-manager.users.denis = {
+    imports = [
+      ../../modules/user
+      ./home.nix
+    ];
+  };
   networking.hostName = "orinix";
   zramSwap.enable = true;
 

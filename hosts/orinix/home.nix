@@ -1,0 +1,25 @@
+{...}: {
+  userSettings = {
+    terminal = {
+      default = "kitty";
+      foot.enable = true;
+    };
+
+    shell = {
+      enable = true;
+      apps.enable = true;
+    };
+
+    web = {
+      enable = true;
+      browsers = ["qutebrowser"];
+      defaultBrowser = "brave";
+    };
+
+    development = {
+      enable = true;
+    };
+
+    git.enable = true;
+  };
+}

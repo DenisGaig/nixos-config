@@ -20,7 +20,7 @@ in {
       curl.dev
       jq
       rsync
-      television
+      #television
       wget
       wl-clipboard
     ];

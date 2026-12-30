@@ -1,6 +1,9 @@
 {...}: {
   userSettings = {
-    mango.enable = true;
+    mango = {
+      enable = true;
+      mangobar.enable = true;
+    };
 
     dotfiles.enable = true;
 
@@ -24,7 +27,7 @@
     desktop = {
       enable = true;
       dunst.enable = true;
-      packages = ["awww" "grim" "libnotify" "slurp" "rofi" "rofimoji" "waybar" "wlogout" "wlsunset"];
+      packages = ["awww" "grim" "libnotify" "slurp" "rofi" "rofimoji" "wlogout" "wlsunset"];
     };
 
     development = {

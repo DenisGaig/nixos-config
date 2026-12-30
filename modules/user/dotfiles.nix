@@ -13,7 +13,7 @@ in {
 
   config = lib.mkIf cfg.enable {
     xdg.configFile = {
-      "mango".source = link "mango";
+      #"mango".source = link "mango";
       "nvim".source = link "nvim";
       "rofi".source = link "rofi";
     };

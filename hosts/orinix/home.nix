@@ -1,5 +1,7 @@
 {...}: {
   userSettings = {
+    mango.enable = true;
+
     dotfiles.enable = true;
 
     terminal = {

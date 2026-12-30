@@ -309,8 +309,8 @@ in {
           #: Reload config
           "SUPER+SHIFT,r,reload_config"
 
-          #: Reload waybar
-          #"SUPER+SHIFT,b,spawn,/home/denis/.config/mango/scripts/rebar.sh"
+          # Toggle mangobar
+          "SUPER+SHIFT,B,spawn_shell,if systemctl --user is-active --quiet mangobar.service; then systemctl --user stop mangobar.service; else systemctl --user start mangobar.service; fi"
 
           # menu and terminal
           #: rofi app

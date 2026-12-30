@@ -17,9 +17,9 @@ in {
       enable = true;
       systemdTarget = "mango-session.target"; # à vérifier, voir plus bas
       settings = {
-        modules-left = ["workspaces" "layout"];
+        modules-left = ["workspaces" "layout" "tray"];
         modules-center = ["clock#time"];
-        modules-right = ["network" "battery#BAT1" "cpu" "memory" "custom/power"];
+        modules-right = ["pulseaudio" "network" "battery#BAT1" "cpu" "memory" "custom/power"];
 
         "battery#BAT1" = {
           format = "{icon} {percent}%";
@@ -40,6 +40,15 @@ in {
           "icon-disconnected" = "󰖪";
           "signal-icons" = ["󰤯" "󰤟" "󰤢" "󰤥" "󰤨"];
           "format-alt" = "↓{down} ↑{up}";
+        };
+
+        "pulseaudio" = {
+          "format" = "{icon} {volume}% {bt}";
+          "format-muted" = " {volume}% {bt}";
+          "icons" = ["" "" "" "" "" "" "" ""];
+          "icon-bluetooth" = "󰂯";
+          "scroll-step" = 5;
+          "max-volume" = 150;
         };
       };
     };

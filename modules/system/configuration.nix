@@ -9,6 +9,7 @@
     cliphist
     dysk
     lm_sensors
+    tealdeer
   ];
 
   # Remap les touches du clavier

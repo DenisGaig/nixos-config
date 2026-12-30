@@ -5,6 +5,7 @@
   };
   environment.systemPackages = [pkgs.git];
 
+  # Nécessaire pour le support de gtk dans desktop
   programs.dconf.enable = true;
 
   users.users.denis = {

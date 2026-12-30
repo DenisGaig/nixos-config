@@ -124,6 +124,26 @@
         "type": "github"
       }
     },
+    "mangobar": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798126310,
+        "narHash": "sha256-cP81I/R4wAgMpAfjmJNILpb/P/AacCDz7OwC2i8BOZk=",
+        "owner": "mangowm",
+        "repo": "mangobar",
+        "rev": "87c17102b74d219146b687e2fdbe1fa0494e6f1f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mangowm",
+        "repo": "mangobar",
+        "type": "github"
+      }
+    },
     "microvm": {
       "inputs": {
         "nixpkgs": [
@@ -198,6 +218,7 @@
         "disko": "disko",
         "home-manager": "home-manager",
         "mango": "mango",
+        "mangobar": "mangobar",
         "microvm": "microvm",
         "nixpkgs": "nixpkgs",
         "nixpkgs-stable": "nixpkgs-stable"
